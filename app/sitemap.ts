@@ -1,0 +1,3 @@
+import { MetadataRoute } from "next";
+import { posts, projects, properties, siteUrl } from "@/lib/data";
+export default function sitemap(): MetadataRoute.Sitemap { const staticPages = ["", "/properties", "/projects", "/about", "/blog", "/contact"].map((p) => ({ url: `${siteUrl}${p}`, lastModified: new Date() })); const propertyPages = properties.map((p) => ({ url: `${siteUrl}/properties/${p.slug}`, lastModified: new Date() })); const projectPages = projects.map((p) => ({ url: `${siteUrl}/projects/${p.slug}`, lastModified: new Date() })); const blogPages = posts.map((p) => ({ url: `${siteUrl}/blog/${p.slug}`, lastModified: new Date() })); return [...staticPages, ...propertyPages, ...projectPages, ...blogPages]; }

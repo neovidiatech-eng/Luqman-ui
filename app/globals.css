@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { direction: rtl; }
+:root {
+  --brand-primary: #c8a746;
+  --brand-dark: #0d3f2d;
+  --brand-accent: #0b7a4d;
+  --brand-light: #f7f4ea;
+}
+body { @apply bg-brand-light text-brand-dark font-arabic; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.container-app { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+.section-pad { @apply py-24 md:py-32; }
